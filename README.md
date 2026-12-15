@@ -6,6 +6,22 @@
 
 Hot Pizza Ace brings customers and delivery partners into one Android app. Customers can place and track a pizza order. Riders can manage assigned deliveries, collect cash and check their earnings. The app includes English and Hindi interface options.
 
+## App screenshots
+
+These Android screenshots use staging orders and sample payouts. Select any screen to open the full image.
+
+### Customer
+
+| Browse the menu | Redeem rewards | Track the order |
+| :---: | :---: | :---: |
+| <a href="docs/screenshots/customer-menu.png"><img src="docs/screenshots/customer-menu.png" width="250" alt="Menu categories, food photos, prices and the View bag button"></a> | <a href="docs/screenshots/customer-checkout.png"><img src="docs/screenshots/customer-checkout.png" width="250" alt="Checkout with Ace coins, a coupon and the order total"></a> | <a href="docs/screenshots/customer-tracking.png"><img src="docs/screenshots/customer-tracking.png" width="250" alt="Order progress from confirmation through delivery and the rating option"></a> |
+
+### Delivery partner
+
+| Confirm pickup | Answer a customer call | Review earnings |
+| :---: | :---: | :---: |
+| <a href="docs/screenshots/rider-pickup.png"><img src="docs/screenshots/rider-pickup.png" width="250" alt="Prepaid delivery showing zero cash to collect, directions and pickup confirmation"></a> | <a href="docs/screenshots/rider-call.png"><img src="docs/screenshots/rider-call.png" width="250" alt="Incoming in-app call with Answer and Decline controls"></a> | <a href="docs/screenshots/rider-earnings.png"><img src="docs/screenshots/rider-earnings.png" width="250" alt="Delivery history showing kilometres, minimum payout, paid amounts and outstanding balance"></a> |
+
 ## Install or update
 
 1. Open the [official Android download page](https://hotpizzaace.com/android) on your phone.
