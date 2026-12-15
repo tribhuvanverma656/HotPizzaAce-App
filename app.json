@@ -1,0 +1,30 @@
+{
+  "expo": {
+    "name": "Hot Pizza Ace",
+    "slug": "hot-pizza-ace",
+    "version": "0.6.8",
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "bundleIdentifier": "com.hotpizzaace.ordering"
+    },
+    "android": {
+      "package": "com.hotpizzaace.ordering"
+    },
+    "plugins": [
+      ["expo-image-picker",{"photosPermission":"Choose rider application photos for owner review.","cameraPermission":false,"microphonePermission":false}],
+      "expo-notifications","expo-web-browser",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Find your delivery address on request, or share your location as a rider during an assigned delivery."
+        }
+      ]
+    ],
+    "icon": "./assets/icon.png"
+  }
+}

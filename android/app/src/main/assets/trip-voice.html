@@ -1,0 +1,40 @@
+<!doctype html><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; media-src blob:; connect-src 'none'">
+<audio autoplay></audio>
+<script>
+const pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.cloudflare.com:3478'}]});
+let state='starting', local=null, media, applying=false;
+const fail=()=>{state='failed';media?.getTracks().forEach(t=>t.stop());pc.close()};
+pc.ontrack=e=>{const a=document.querySelector('audio');a.srcObject=e.streams[0]||new MediaStream([e.track]);a.play().catch(fail)};
+pc.onconnectionstatechange=()=>{
+ if(pc.connectionState==='failed')fail();
+ if(pc.connectionState==='connected')state='connected';
+ if(pc.connectionState==='disconnected')state='disconnected';
+};
+async function init(caller){
+ try{
+  media=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true},video:false});
+  media.getTracks().forEach(t=>pc.addTrack(t,media));
+  state='connecting';
+  if(caller)await describe(await pc.createOffer());
+ }catch{fail()}
+}
+async function describe(description){
+ await pc.setLocalDescription(description);
+ if(pc.iceGatheringState!=='complete')await new Promise(done=>{
+  pc.onicegatheringstatechange=()=>{if(pc.iceGatheringState==='complete')done()};
+  setTimeout(done,4500)
+ });
+ local=pc.localDescription.sdp;
+}
+async function receive(type,sdp){
+ if(!media||applying||pc.remoteDescription)return;
+ applying=true;
+ try{
+   await pc.setRemoteDescription({type,sdp});
+   if(type==='offer')await describe(await pc.createAnswer());
+ }catch{fail()}
+}
+function report(){return {state,local}}
+function mute(value){media?.getAudioTracks().forEach(t=>t.enabled=!value)}
+</script>
